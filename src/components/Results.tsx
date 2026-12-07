@@ -1,57 +1,60 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'motion/react'
-import { SectionHeading } from './ui/SectionHeading'
+import { useEffect, useRef } from 'react'
+import { Fade, SectionTitle } from './ui/Fade'
+import { useLightbox, type MediaItem } from './ui/Lightbox'
+import { img, vid } from '../lib/img'
 
-const items = [
-  { img: '/images/result-closet.webp', label: 'Closet com iluminação' },
-  { img: '/images/result-arches.webp', label: 'Nichos em arco' },
-  { img: '/images/result-bookcase.webp', label: 'Estante planejada' },
-  { img: '/images/result-kitchen.webp', label: 'Bancada e armários' },
-  { img: '/images/result-shelves.webp', label: 'Prateleiras e nichos' },
+const items: MediaItem[] = [
+  { src: img('r-closet'), video: vid('v-closet'), alt: 'Closet com nichos iluminados', caption: 'Closet com nichos iluminados' },
+  { src: img('r-arches'), alt: 'Estante com nichos em arco', caption: 'Nichos em arco' },
+  { src: img('r-bookcase'), video: vid('v-bookcase'), alt: 'Estante planejada para sala', caption: 'Estante planejada' },
+  { src: img('r-kitchen'), alt: 'Bancada e armários sob medida', caption: 'Bancada e armários' },
+  { src: img('r-shelves'), video: vid('v-shelves'), alt: 'Prateleiras e divisórias em MDF', caption: 'Prateleiras sob medida' },
 ]
 
-export function Results() {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const up = useTransform(scrollYProgress, [0, 1], [60, -60])
-  const down = useTransform(scrollYProgress, [0, 1], [-30, 50])
-  const offsets = [up, down, up, down, up]
+/** Vídeo que toca sozinho (sem som) só enquanto está visível na tela. */
+function AutoVideo({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.25 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" className="h-full w-full object-cover" />
+}
 
+export function Results() {
+  const lb = useLightbox()
   return (
-    <section className="relative overflow-hidden bg-white py-28 sm:py-32">
+    <section className="section bg-white">
       <div className="container-x">
-        <SectionHeading
-          eyebrow="Do corte ao ambiente"
+        <SectionTitle
           title="Peças precisas viram ambientes completos"
-          highlight={['ambientes', 'completos']}
-          subtitle="Quando a medida sai certa desde o início, todo o resto flui melhor: encaixe, acabamento e montagem no cliente final."
+          text="Quando a medida sai certa desde o início, todo o resto flui melhor: encaixe, acabamento e montagem no cliente final."
         />
       </div>
 
-      <div ref={ref} className="mx-auto mt-16 grid max-w-[1320px] grid-cols-2 gap-3 px-5 sm:gap-4 sm:px-8 md:grid-cols-3 lg:grid-cols-5">
-        {items.map((it, i) => (
-          <motion.figure
-            key={it.label}
-            style={{ y: offsets[i] }}
-            className={`group relative overflow-hidden rounded-3xl bg-paper ${i === 4 ? 'hidden lg:block' : ''} ${i === 3 ? 'md:hidden lg:block' : ''}`}
-          >
-            <motion.img
-              src={it.img}
-              alt={it.label}
-              loading="lazy"
-              initial={{ scale: 1.25, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: i * 0.07 }}
-              className="aspect-[9/14] w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105"
-            />
-            <figcaption className="absolute inset-x-3 bottom-3 rounded-xl bg-white/85 px-3 py-2 text-center text-[13px] font-medium text-navy backdrop-blur">
-              {it.label}
-            </figcaption>
-          </motion.figure>
-        ))}
-      </div>
-      <p className="mt-16 text-center text-[13px] text-muted">Ambientes montados com peças em MDF produzidas sob medida.</p>
+      <Fade className="mt-14">
+        <div className="hide-scrollbar mx-auto flex max-w-[1180px] snap-x snap-mandatory gap-3 overflow-x-auto px-5 sm:gap-4 sm:px-8 lg:grid lg:grid-cols-5 lg:overflow-visible">
+          {items.map((m, k) => (
+            <figure key={m.src} className="w-[62vw] max-w-[260px] shrink-0 snap-center lg:w-auto lg:max-w-none">
+              <button
+                onClick={() => lb.open(items, k)}
+                aria-label={`Ampliar: ${m.caption}`}
+                className="group relative block aspect-[9/16] w-full overflow-hidden rounded-xl bg-paper"
+              >
+                {m.video ? (
+                  <AutoVideo src={m.video} poster={m.src} />
+                ) : (
+                  <img src={m.src} alt={m.alt} loading="lazy" className="kenburns h-full w-full object-cover [animation-direction:alternate] [animation-iteration-count:infinite]" />
+                )}
+              </button>
+              <figcaption className="mt-3 text-center text-[14.5px] font-medium text-navy">{m.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </Fade>
     </section>
   )
 }

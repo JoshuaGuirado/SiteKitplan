@@ -1,6 +1,6 @@
 /**
  * Configuração central do site.
- * Troque aqui o número de WhatsApp e os links oficiais da Kitplan.
+ * Troque aqui o número de WhatsApp, o endereço e os links oficiais da Kitplan.
  */
 export const SITE = {
   name: 'Kitplan',
@@ -11,11 +11,15 @@ export const SITE = {
   instagramHandle: '@kitplanbr',
   city: 'Paiçandu – PR',
   region: 'Maringá e região',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kitplan+Pai%C3%A7andu+PR',
+  // TODO: trocar pelo endereço completo (rua, número, bairro) para o mapa apontar o local exato.
+  address: 'Paiçandu – PR',
+  mapsQuery: 'Kitplan, Paiçandu - PR',
 }
 
-export const DEFAULT_MESSAGE =
-  'Olá, Kitplan! Vim pelo site e gostaria de solicitar um orçamento.'
+export const mapsEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery)}&z=14&hl=pt-BR&output=embed`
+export const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE.mapsQuery)}`
+
+export const DEFAULT_MESSAGE = 'Olá, Kitplan! Vim pelo site e gostaria de solicitar um orçamento.'
 
 export function whatsappLink(message: string = DEFAULT_MESSAGE) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`

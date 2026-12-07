@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Plus } from 'lucide-react'
-import { SectionHeading } from './ui/SectionHeading'
-import { EASE, Reveal } from './ui/motion'
-import { SITE } from '../lib/config'
+import { EASE, Fade, SectionTitle } from './ui/Fade'
 
 const faqs = [
   {
@@ -12,69 +10,60 @@ const faqs = [
   },
   {
     q: 'Como envio o meu projeto?',
-    a: 'Você pode enviar o plano de corte, a lista de peças ou o projeto pelo WhatsApp, ou organizar as peças pelo CorteCloud. Nossa equipe confere as informações e retorna com o orçamento.',
+    a: 'Você pode mandar o plano de corte, a lista de peças ou o projeto pelo WhatsApp ou pelo CorteCloud. Nossa equipe confere as informações e retorna com o orçamento.',
   },
   {
     q: 'Quais serviços estão incluídos?',
-    a: 'Corte sob medida em MDF, usinagem CNC, fitagem de bordas, organização das peças por projeto e embalagem. No orçamento, detalhamos exatamente o que entra no seu pedido.',
+    a: 'Corte sob medida, usinagem CNC, fitagem de bordas, organização das peças por projeto e embalagem para transporte.',
   },
   {
     q: 'Vocês atendem marceneiros autônomos e pedidos menores?',
-    a: 'Sim. Atendemos de marceneiros autônomos a marcenarias de grande porte, além de lojas de planejados e empresas do setor moveleiro.',
+    a: 'Sim. Atendemos desde marceneiros autônomos até marcenarias, lojas de planejados e empresas moveleiras. Fale com a gente pelo WhatsApp e conte o tamanho do seu projeto.',
   },
   {
     q: 'Qual é o prazo de produção?',
-    a: 'O prazo varia conforme o volume e a complexidade do pedido, e é informado de forma clara já no orçamento, antes de qualquer peça ir para a máquina.',
+    a: 'O prazo depende do volume e dos acabamentos do projeto. Ele é informado junto com o orçamento, antes de qualquer peça entrar em produção.',
   },
   {
     q: 'Onde a Kitplan fica e qual região vocês atendem?',
-    a: `Nossa fábrica fica em ${SITE.city}, com foco comercial em ${SITE.region}. Fale com a gente para consultar as condições de entrega ou retirada para a sua cidade.`,
+    a: 'Nossa fábrica fica em Paiçandu (PR), ao lado de Maringá, e atendemos Maringá e região.',
   },
 ]
-
-function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
-  return (
-    <li className={`rounded-2xl bg-white ring-1 transition-shadow duration-500 ${open ? 'shadow-[0_20px_50px_-30px_rgba(10,26,63,0.4)] ring-brand/20' : 'ring-black/5'}`}>
-      <button onClick={onToggle} aria-expanded={open} className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left sm:px-7">
-        <span className="display text-[16.5px] leading-snug text-navy">{q}</span>
-        <motion.span
-          animate={{ rotate: open ? 45 : 0, backgroundColor: open ? '#0047BB' : '#F6F5F1', color: open ? '#fff' : '#0A1A3F' }}
-          transition={{ duration: 0.35 }}
-          className="grid size-9 shrink-0 place-items-center rounded-full"
-        >
-          <Plus className="size-4" />
-        </motion.span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.45, ease: EASE }}
-            className="overflow-hidden"
-          >
-            <p className="px-6 pb-6 text-[15.5px] leading-relaxed text-muted sm:px-7">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </li>
-  )
-}
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="relative bg-paper py-28 sm:py-32">
+    <section id="faq" className="section bg-paper">
       <div className="container-x">
-        <SectionHeading eyebrow="Dúvidas frequentes" title="Perguntas que todo marceneiro faz" highlight={['marceneiro']} />
-        <Reveal>
-          <ul className="mx-auto mt-14 grid max-w-[820px] gap-3">
-            {faqs.map((f, i) => (
-              <Item key={f.q} {...f} open={open === i} onToggle={() => setOpen(open === i ? null : i)} />
-            ))}
-          </ul>
-        </Reveal>
+        <SectionTitle title="Perguntas frequentes" />
+        <Fade className="mx-auto mt-12 max-w-[820px] divide-y divide-line rounded-2xl bg-white px-6 sm:px-9">
+          {faqs.map((f, k) => {
+            const on = open === k
+            return (
+              <div key={f.q}>
+                <button onClick={() => setOpen(on ? null : k)} aria-expanded={on} className="flex w-full items-center justify-between gap-6 py-6 text-left">
+                  <span className="display text-[16.5px] text-navy sm:text-[17.5px]">{f.q}</span>
+                  <motion.span animate={{ rotate: on ? 45 : 0 }} transition={{ duration: 0.3 }} className="shrink-0 text-brand">
+                    <Plus className="size-5" />
+                  </motion.span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {on && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.4, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pb-6 text-[15.5px] leading-relaxed text-muted">{f.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            )
+          })}
+        </Fade>
       </div>
     </section>
   )

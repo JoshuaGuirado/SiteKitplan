@@ -1,11 +1,8 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
-import { destroyLenis, getLenis, initLenis } from './lib/smooth'
-import { BrandClipDefs } from './components/ui/brand'
-import { Intro } from './components/Intro'
+import { useEffect } from 'react'
+import { destroyLenis, initLenis } from './lib/smooth'
+import { LightboxProvider } from './components/ui/Lightbox'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
-import { Marquee } from './components/Marquee'
 import { About } from './components/About'
 import { Pains } from './components/Pains'
 import { Services } from './components/Services'
@@ -17,39 +14,21 @@ import { Audience } from './components/Audience'
 import { Comparison } from './components/Comparison'
 import { FAQ } from './components/FAQ'
 import { Contact } from './components/Contact'
+import { MapSection } from './components/MapSection'
 import { Footer } from './components/Footer'
 import { WhatsAppFloat } from './components/WhatsAppFloat'
 
 export default function App() {
-  const [ready, setReady] = useState(false)
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 })
-
   useEffect(() => {
-    const lenis = initLenis()
-    lenis.stop()
-    window.scrollTo(0, 0)
+    initLenis()
     return () => destroyLenis()
   }, [])
 
-  useEffect(() => {
-    if (ready) getLenis()?.start()
-  }, [ready])
-
   return (
-    <>
-      <BrandClipDefs />
-      <AnimatePresence>{!ready && <Intro onDone={() => setReady(true)} />}</AnimatePresence>
-
-      <motion.div
-        className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-orange"
-        style={{ scaleX: progress }}
-      />
-
+    <LightboxProvider>
       <Navbar />
       <main>
-        <Hero ready={ready} />
-        <Marquee />
+        <Hero />
         <About />
         <Pains />
         <Services />
@@ -61,9 +40,10 @@ export default function App() {
         <Comparison />
         <FAQ />
         <Contact />
+        <MapSection />
       </main>
       <Footer />
       <WhatsAppFloat />
-    </>
+    </LightboxProvider>
   )
 }

@@ -1,133 +1,110 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Building2, CheckCircle2, Hammer, Store, Users } from 'lucide-react'
-import { SectionHeading } from './ui/SectionHeading'
+import { EASE, SectionTitle } from './ui/Fade'
 import { Button, WhatsAppIcon } from './ui/Button'
-import { EASE, Reveal } from './ui/motion'
+import { useLightbox } from './ui/Lightbox'
+import { img } from '../lib/img'
 import { whatsappLink } from '../lib/config'
 
-const tabs = [
+const profiles = [
   {
-    id: 'autonomo',
-    icon: Hammer,
-    label: 'Marceneiros autônomos',
+    tab: 'Marceneiros autônomos',
     title: 'Atenda mais clientes sem montar uma fábrica',
     text: 'Você cuida do projeto e da montagem. A Kitplan entrega as peças prontas para você ganhar escala sem investir em máquinas.',
     points: ['Sem custo com equipamentos', 'Mais obras no mesmo mês', 'Padrão de acabamento de indústria'],
-    img: '/images/operator-cut.webp',
+    image: 'a-hands',
+    msg: 'Olá, Kitplan! Sou marceneiro autônomo e quero um orçamento.',
   },
   {
-    id: 'marcenaria',
-    icon: Users,
-    label: 'Marcenarias',
-    title: 'Capacidade extra quando a demanda aperta',
-    text: 'De pequeno a grande porte: absorva picos de pedidos, reduza gargalos no corte e mantenha os prazos com seus clientes.',
-    points: ['Libera sua equipe para montagem', 'Menos desperdício de chapa', 'Prazo combinado no orçamento'],
-    img: '/images/cut-strips.webp',
+    tab: 'Marcenarias',
+    title: 'Mais capacidade sem aumentar a estrutura',
+    text: 'Terceirize o corte e a fitagem e libere a sua equipe para montagem, acabamento e novos projetos.',
+    points: ['Equipe focada no que gera valor', 'Capacidade extra na alta temporada', 'Previsibilidade de prazo'],
+    image: 'a-edge-wide',
+    msg: 'Olá, Kitplan! Tenho uma marcenaria e quero um orçamento.',
   },
   {
-    id: 'lojas',
-    icon: Store,
-    label: 'Lojas de planejados',
-    title: 'Venda planejados com um parceiro industrial',
-    text: 'Concentre esforço no showroom e nas vendas. A produção das peças fica com quem tem estrutura para isso.',
-    points: ['Fornecedor próximo e confiável', 'Qualidade consistente por pedido', 'Mais margem com corte otimizado'],
-    img: '/images/result-closet.webp',
+    tab: 'Lojas de planejados',
+    title: 'Venda com segurança, entregue no prazo',
+    text: 'Um parceiro de produção próximo, para você prometer prazos com tranquilidade e manter o padrão em cada ambiente.',
+    points: ['Parceiro industrial na região', 'Peças organizadas por projeto', 'Comunicação direta com a fábrica'],
+    image: 'f-racks',
+    msg: 'Olá, Kitplan! Tenho uma loja de planejados e quero um orçamento.',
   },
   {
-    id: 'empresas',
-    icon: Building2,
-    label: 'Empresas moveleiras',
-    title: 'Terceirize etapas e ganhe eficiência',
-    text: 'Use a estrutura da Kitplan para etapas de corte, usinagem e fitagem, e foque a sua operação no que é estratégico.',
-    points: ['Corte, usinagem e fitagem', 'Organização por projeto', 'Atendimento direto com a fábrica'],
-    img: '/images/factory-line.webp',
+    tab: 'Empresas moveleiras',
+    title: 'Fornecimento regional e constante',
+    text: 'Para empresas que precisam de volume e regularidade, com a agilidade de uma indústria perto de casa.',
+    points: ['Atendimento a demandas recorrentes', 'Estrutura industrial', 'Logística regional'],
+    image: 'f-floor',
+    msg: 'Olá, Kitplan! Represento uma empresa moveleira e quero um orçamento.',
   },
 ]
 
 export function Audience() {
-  const [active, setActive] = useState(tabs[0].id)
-  const tab = tabs.find((t) => t.id === active)!
+  const [active, setActive] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const lb = useLightbox()
+
+  // troca de perfil sozinha até a pessoa escolher um
+  useEffect(() => {
+    if (!auto) return
+    const t = setTimeout(() => setActive((a) => (a + 1) % profiles.length), 7000)
+    return () => clearTimeout(t)
+  }, [active, auto])
+
+  const p = profiles[active]
 
   return (
-    <section id="para-quem" className="relative bg-paper py-28 sm:py-32">
+    <section id="para-quem" className="section bg-paper">
       <div className="container-x">
-        <SectionHeading
-          eyebrow="Para quem é"
-          title="Uma extensão da operação de quem trabalha com móveis"
-          highlight={['extensão']}
-          subtitle="A Kitplan atende diferentes perfis do setor moveleiro, sempre com o mesmo compromisso: precisão e agilidade."
-        />
+        <SectionTitle title="Uma extensão da operação de quem trabalha com móveis" text="A Kitplan atende diferentes perfis do setor moveleiro, sempre com o mesmo compromisso: precisão e agilidade." />
 
-        <Reveal className="mt-12 flex justify-center">
-          <div role="tablist" aria-label="Perfis de clientes" className="flex max-w-full gap-1 overflow-x-auto rounded-2xl bg-white p-1.5 ring-1 ring-black/5 [scrollbar-width:none]">
-            {tabs.map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                role="tab"
-                aria-selected={active === id}
-                onClick={() => setActive(id)}
-                className={`relative flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-[14px] font-medium transition-colors duration-300 ${
-                  active === id ? 'text-white' : 'text-navy/70 hover:text-navy'
-                }`}
-              >
-                {active === id && (
-                  <motion.span layoutId="aud-pill" className="absolute inset-0 rounded-xl bg-navy" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
-                )}
-                <Icon className="relative size-4" />
-                <span className="relative whitespace-nowrap">{label}</span>
-              </button>
-            ))}
-          </div>
-        </Reveal>
-
-        <div className="mt-10 overflow-hidden rounded-[2rem] bg-white ring-1 ring-black/5">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={tab.id}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="grid md:grid-cols-[1fr_1.15fr]"
+        <div role="tablist" className="mx-auto mt-12 grid max-w-max grid-cols-2 gap-1 rounded-xl bg-white p-1.5 shadow-[0_1px_2px_rgba(10,26,63,0.06)] md:flex">
+          {profiles.map((pr, k) => (
+            <button
+              key={pr.tab}
+              role="tab"
+              aria-selected={k === active}
+              onClick={() => {
+                setAuto(false)
+                setActive(k)
+              }}
+              className={`relative rounded-lg px-3 py-2.5 text-[13.5px] font-semibold transition-colors sm:px-4 sm:text-[14.5px] md:whitespace-nowrap ${k === active ? 'text-white' : 'text-navy/70 hover:text-navy'}`}
             >
-              <div className="relative min-h-[280px] overflow-hidden md:min-h-[440px]">
-                <motion.img
-                  src={tab.img}
-                  alt={tab.label}
-                  initial={{ scale: 1.12 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 1.1, ease: EASE }}
-                  className="absolute inset-0 h-full w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <div className="flex flex-col items-center justify-center p-8 text-center sm:p-12">
-                <h3 className="display text-[clamp(1.4rem,2.4vw,1.9rem)] text-navy">{tab.title}</h3>
-                <p className="mt-4 max-w-[460px] text-[16px] leading-relaxed text-muted">{tab.text}</p>
-                <ul className="mt-7 grid gap-3 text-left">
-                  {tab.points.map((p, i) => (
-                    <motion.li
-                      key={p}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.15 + i * 0.07, duration: 0.5, ease: EASE }}
-                      className="flex items-center gap-3 text-[15.5px] text-ink/85"
-                    >
-                      <CheckCircle2 className="size-5 shrink-0 text-brand" /> {p}
-                    </motion.li>
+              {k === active && <motion.span layoutId="aud-tab" className="absolute inset-0 rounded-lg bg-navy" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
+              <span className="relative">{pr.tab}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-10 overflow-hidden rounded-2xl bg-white">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: EASE }}
+              className="grid md:grid-cols-2"
+            >
+              <button onClick={() => lb.open([{ src: img(p.image), alt: p.title }], 0)} aria-label="Ampliar foto" className="overflow-hidden">
+                <img src={img(p.image)} alt="" className="kenburns h-64 w-full object-cover md:h-full md:min-h-[400px]" />
+              </button>
+              <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
+                <h3 className="display text-[clamp(1.45rem,2.4vw,1.9rem)] text-navy">{p.title}</h3>
+                <p className="mt-4 text-[16px] leading-relaxed text-muted">{p.text}</p>
+                <ul className="mt-6 space-y-2.5">
+                  {p.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3 text-[15.5px] text-navy">
+                      <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-orange" />
+                      {pt}
+                    </li>
                   ))}
                 </ul>
-                <div className="mt-9">
-                  <Button
-                    href={whatsappLink(`Olá, Kitplan! Sou do perfil "${tab.label}" e gostaria de um orçamento.`)}
-                    external
-                    variant="dark"
-                    icon={<WhatsAppIcon className="size-[18px]" />}
-                  >
-                    Falar com a Kitplan
-                  </Button>
-                </div>
+                <Button href={whatsappLink(p.msg)} external variant="navy" className="mt-8 self-start" icon={<WhatsAppIcon className="size-[18px]" />}>
+                  Falar com a Kitplan
+                </Button>
               </div>
             </motion.div>
           </AnimatePresence>

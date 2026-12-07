@@ -1,149 +1,125 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'motion/react'
-import { Check, Package, Ruler, ScanLine } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Button, WhatsAppIcon } from './ui/Button'
-import { EASE, SplitWords } from './ui/motion'
-import { SITE, whatsappLink } from '../lib/config'
+import { EASE } from './ui/Fade'
+import { whatsappLink } from '../lib/config'
+import { img } from '../lib/img'
 import { onAnchorClick } from '../lib/smooth'
 
-const chips = ['Corte sob medida', 'Usinagem CNC', 'Fitagem de bordas', 'Peças embaladas']
+// Desktop usa as fotos horizontais da fábrica; no celular, as verticais da equipe trabalhando.
+const slides = [
+  { desk: 'f-floor', mob: 'a-team-cnc', caption: 'Parque fabril em Paiçandu – PR' },
+  { desk: 'f-cnc-area', mob: 'a-cnc-red', caption: 'Usinagem CNC' },
+  { desk: 'f-racks', mob: 'a-operator-boards', caption: 'Estoque de chapas de MDF' },
+  { desk: 'f-forklift', mob: 'a-edge-wide', caption: 'Produção e expedição' },
+]
+const DURATION = 6000
 
-export function Hero({ ready }: { ready: boolean }) {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+const lines = [
+  { text: 'Você projeta.', accent: false },
+  { text: 'A Kitplan prepara.', accent: true },
+  { text: 'Você monta.', accent: false },
+]
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 140])
-  const textOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0])
-  const mediaScale = useTransform(scrollYProgress, [0, 0.6], [1, 1.06])
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1.18, 1])
-  const imgY = useTransform(scrollYProgress, [0, 1], ['-4%', '6%'])
-  const leftY = useTransform(scrollYProgress, [0, 1], [0, -160])
-  const rightY = useTransform(scrollYProgress, [0, 1], [0, -90])
+export function Hero() {
+  const [i, setI] = useState(0)
 
-  const show = (delay: number) => ({
-    initial: { opacity: 0, y: 22 },
-    animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 },
-    transition: { duration: 0.9, ease: EASE, delay },
-  })
+  useEffect(() => {
+    const t = setTimeout(() => setI((v) => (v + 1) % slides.length), DURATION)
+    return () => clearTimeout(t)
+  }, [i])
+
+  // pré-carrega a próxima foto para a troca ser limpa
+  useEffect(() => {
+    const next = slides[(i + 1) % slides.length]
+    const im = new Image()
+    im.src = img(window.innerWidth < 768 ? next.mob : next.desk)
+  }, [i])
 
   return (
-    <section id="topo" ref={ref} className="grain relative overflow-hidden bg-navy pt-32 text-white sm:pt-40">
-      {/* Fundo: grid + brilhos da marca */}
-      <div className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-brand/45 blur-[140px]" />
-      <div className="pointer-events-none absolute top-[42%] -right-40 h-[380px] w-[380px] rounded-full bg-orange/15 blur-[120px]" />
-
-      <motion.div style={{ y: textY, opacity: textOpacity }} className="container-x relative text-center">
-        <motion.div {...show(0.05)} className="flex justify-center">
-          <span className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.06] py-1.5 pr-4 pl-2 text-[13px] text-white/80 ring-1 ring-white/12 backdrop-blur">
-            <span className="relative flex size-5 items-center justify-center rounded-full bg-orange/20">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-orange/40" />
-              <span className="relative size-2 rounded-full bg-orange" />
-            </span>
-            Indústria moveleira · {SITE.city}
-          </span>
+    <section id="topo" className="relative isolate flex h-[100svh] min-h-[620px] max-h-[940px] items-center overflow-hidden bg-navy-900 text-white">
+      {/* Fotos em troca automática com zoom lento */}
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={i}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.4, ease: 'easeInOut' }}
+          className="absolute inset-0 -z-20"
+        >
+          <picture>
+            <source media="(max-width: 767px)" srcSet={img(slides[i].mob)} />
+            <img src={img(slides[i].desk)} alt="" className="kenburns h-full w-full object-cover" fetchPriority={i === 0 ? 'high' : 'auto'} />
+          </picture>
         </motion.div>
+      </AnimatePresence>
+      <div className="absolute inset-0 -z-10 bg-navy-900/50" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-navy-900/80 to-transparent" />
 
-        <h1 className="display mx-auto mt-7 max-w-[980px] text-[clamp(2.25rem,4.9vw,3.9rem)]" aria-label="Você projeta. A Kitplan prepara. Você monta.">
-          <SplitWords text="Você projeta." className="block" play={ready} delay={0.1} />
-          <SplitWords text="A Kitplan prepara." className="block" highlight={['Kitplan', 'prepara']} play={ready} delay={0.25} />
-          <SplitWords text="Você monta." className="block" play={ready} delay={0.4} />
+      <div className="container-x pt-16 text-center">
+        <h1 className="display mx-auto text-[clamp(2.3rem,5.4vw,4.4rem)] leading-[1.04]" aria-label="Você projeta. A Kitplan prepara. Você monta.">
+          {lines.map((l, k) => (
+            <span key={l.text} className="block overflow-hidden pb-[0.06em]">
+              <motion.span
+                className={`block ${l.accent ? 'text-orange' : ''}`}
+                initial={{ y: '105%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, ease: EASE, delay: 0.15 + k * 0.14 }}
+              >
+                {l.text}
+              </motion.span>
+            </span>
+          ))}
         </h1>
 
-        <motion.p {...show(0.55)} className="mx-auto mt-6 max-w-[580px] text-pretty text-[16.5px] leading-relaxed text-white/70 sm:text-[17px]">
-          Receba seus materiais <strong className="font-semibold text-white">cortados sob medida, organizados e embalados</strong>, com a
-          agilidade que a sua produção precisa. Indústria parceira de marceneiros e lojistas em {SITE.region}.
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.65 }}
+          className="lead mx-auto mt-6 max-w-[600px] text-pretty text-white/85"
+        >
+          Receba seus materiais cortados sob medida, organizados e embalados, com a agilidade que a sua produção precisa.
         </motion.p>
 
-        <motion.div {...show(0.7)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button href={whatsappLink()} external icon={<WhatsAppIcon className="size-[18px]" />}>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
+          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        >
+          <Button href={whatsappLink()} external icon={<WhatsAppIcon className="size-[18px]" />} className="w-full max-w-[300px] sm:w-auto">
             Solicite seu orçamento
           </Button>
-          <Button href="#como-funciona" variant="ghost" onClick={onAnchorClick}>
-            Veja como funciona
+          <Button href="#como-funciona" onClick={onAnchorClick} variant="outline-light" className="w-full max-w-[300px] sm:w-auto">
+            Como funciona
           </Button>
         </motion.div>
+      </div>
 
-        <motion.ul {...show(0.85)} className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13.5px] text-white/60">
-          {chips.map((c) => (
-            <li key={c} className="inline-flex items-center gap-1.5">
-              <Check className="size-4 text-orange" strokeWidth={2.5} />
-              {c}
-            </li>
-          ))}
-        </motion.ul>
-      </motion.div>
-
-      {/* Palco de mídia: foto da fábrica recortada no formato do badge do logo */}
-      <div className="container-x relative mt-16 pb-24 sm:mt-20 sm:pb-32">
-        <motion.div
-          initial={{ opacity: 0, y: 60, scale: 0.96 }}
-          animate={ready ? { opacity: 1, y: 0, scale: 1 } : {}}
-          transition={{ duration: 1.3, ease: EASE, delay: 0.6 }}
-          className="relative"
-        >
-          <motion.div style={{ scale: mediaScale }} className="relative mx-auto max-w-[1080px]">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[1082/364] sm:rounded-none sm:[clip-path:url(#clip-badge)]">
-              <motion.img
-                src="/images/factory-floor.webp"
-                alt="Parque fabril da Kitplan em Paiçandu, com chapas de MDF, empilhadeira e linha de produção"
-                style={{ scale: imgScale, y: imgY }}
-                className="absolute inset-0 h-full w-full object-cover"
-                fetchPriority="high"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent" />
-              <div className="absolute inset-0 bg-brand/10 mix-blend-multiply" />
-            </div>
-
-            {/* selos flutuantes */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={ready ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 1, ease: EASE, delay: 1.2 }}
-              className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-left ring-1 ring-white/20 backdrop-blur-md sm:bottom-[16%] sm:left-[9%]"
-            >
-              <span className="grid size-10 place-items-center rounded-xl bg-orange text-navy">
-                <Ruler className="size-5" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[13px] text-white/60">Precisão de fábrica</span>
-                <span className="display block text-[15px]">Corte CNC sob medida</span>
-              </span>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={ready ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 1, ease: EASE, delay: 1.35 }}
-              className="absolute top-[14%] right-[6%] hidden items-center gap-3 rounded-2xl bg-navy/60 px-4 py-3 text-left ring-1 ring-white/15 backdrop-blur-md md:flex"
-            >
-              <span className="grid size-10 place-items-center rounded-xl bg-brand text-white">
-                <Package className="size-5" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[13px] text-white/60">Pronto para montar</span>
-                <span className="display block text-[15px]">Organizado e embalado</span>
-              </span>
-            </motion.div>
-          </motion.div>
-
-          {/* fotos verticais em parallax nas laterais */}
-          <motion.figure
-            style={{ y: leftY }}
-            className="absolute top-6 -left-2 hidden w-[150px] rotate-[-6deg] overflow-hidden rounded-2xl shadow-2xl ring-4 ring-navy lg:block xl:-left-10 xl:w-[170px]"
-          >
-            <img src="/images/cnc-head.webp" alt="Cabeçote CNC cortando chapa de MDF" className="aspect-[3/4] w-full object-cover" />
-          </motion.figure>
-          <motion.figure
-            style={{ y: rightY }}
-            className="absolute -right-2 -bottom-6 hidden w-[160px] rotate-[5deg] overflow-hidden rounded-2xl shadow-2xl ring-4 ring-navy lg:block xl:-right-10 xl:w-[180px]"
-          >
-            <img src="/images/edgebander-operator.webp" alt="Operador da Kitplan na coladeira de bordas" className="aspect-[3/4] w-full object-cover" />
-            <span className="absolute inset-x-2 bottom-2 inline-flex items-center gap-1.5 rounded-lg bg-navy/70 px-2.5 py-1.5 text-[11px] font-medium backdrop-blur">
-              <ScanLine className="size-3.5 text-orange" /> Fitagem de bordas
-            </span>
-          </motion.figure>
-
-        </motion.div>
+      {/* Rodapé do hero: legenda da foto e seletor */}
+      <div className="absolute inset-x-0 bottom-0">
+        <div className="container-x flex items-end justify-center gap-6 pb-6 sm:justify-between sm:pb-7">
+          <div className="hidden h-5 overflow-hidden text-[13.5px] text-white/75 sm:block">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p key={i} initial={{ y: 20 }} animate={{ y: 0 }} exit={{ y: -20 }} transition={{ duration: 0.45, ease: EASE }}>
+                {slides[i].caption}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+          <div className="flex gap-1">
+            {slides.map((s, k) => (
+              <button
+                key={s.desk}
+                onClick={() => setI(k)}
+                aria-label={`Foto ${k + 1}: ${s.caption}`}
+                className={`grid h-8 min-w-8 place-items-center text-[13px] font-semibold tabular-nums transition-colors ${k === i ? 'text-white' : 'text-white/45 hover:text-white/80'}`}
+              >
+                {String(k + 1).padStart(2, '0')}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

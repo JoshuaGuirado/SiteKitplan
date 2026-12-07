@@ -1,135 +1,136 @@
-import { motion } from 'motion/react'
-import { Cloud, FileText, MessageCircle } from 'lucide-react'
-import { SectionHeading } from './ui/SectionHeading'
-import { EASE } from './ui/motion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { EASE, SectionTitle } from './ui/Fade'
+import { useLightbox } from './ui/Lightbox'
+import { Button, WhatsAppIcon } from './ui/Button'
+import { img } from '../lib/img'
+import { whatsappLink } from '../lib/config'
 
-type Item = {
-  n: string
-  title: string
-  text: string
-  img: string
-  alt: string
-  className: string
-  pos?: string
-}
-
-const items: Item[] = [
+const services = [
   {
-    n: '01',
     title: 'Corte sob medida',
     text: 'Chapas de MDF cortadas com precisão industrial a partir do seu plano de corte, nas medidas exatas do projeto.',
-    img: '/images/cnc-red.webp',
-    alt: 'Centro de usinagem CNC cortando chapa de MDF',
-    className: 'lg:col-span-2 lg:row-span-2',
-    pos: 'object-[50%_55%]',
+    image: 'a-strips',
+    alt: 'Peças de MDF recém-cortadas na mesa da máquina',
   },
   {
-    n: '02',
     title: 'Usinagem CNC',
-    text: 'Furações, rasgos e encaixes feitos na máquina, com repetibilidade.',
-    img: '/images/cnc-head.webp',
-    alt: 'Cabeçote CNC em operação',
-    className: '',
+    text: 'Furações, rasgos e encaixes feitos na máquina, com repetibilidade da primeira à última peça.',
+    image: 'a-cnc-red',
+    alt: 'Máquina CNC da Kitplan usinando painel de MDF',
   },
   {
-    n: '03',
     title: 'Fitagem de bordas',
-    text: 'Acabamento das bordas com coladeira industrial.',
-    img: '/images/edgebander.webp',
-    alt: 'Coladeira de bordas industrial',
-    className: '',
+    text: 'Acabamento das bordas na coladeira industrial, com fita bem aplicada e aparência de móvel de fábrica.',
+    image: 'a-edgebander',
+    alt: 'Coladeira de bordas industrial em operação',
   },
   {
-    n: '04',
     title: 'Organização das peças',
-    text: 'Peças separadas e organizadas por projeto, para a montagem fluir sem caça ao material.',
-    img: '/images/factory-stack.webp',
-    alt: 'Peças cortadas organizadas em pallets na fábrica',
-    className: 'lg:col-span-2',
+    text: 'Peças separadas e identificadas por projeto, para a montagem fluir sem caça ao material.',
+    image: 'f-stacks',
+    alt: 'Peças cortadas separadas em lotes por projeto',
   },
   {
-    n: '05',
-    title: 'Embalagem para o transporte',
-    text: 'Material devidamente embalado, protegido e pronto para seguir para a sua marcenaria ou obra.',
-    img: '/images/mock-box.webp',
-    alt: 'Embalagem com a identidade visual da Kitplan',
-    className: 'lg:col-span-2',
+    title: 'Embalagem para transporte',
+    text: 'Material embalado e protegido, pronto para seguir para a sua marcenaria ou direto para a obra.',
+    image: 'mock-box',
+    alt: 'Embalagem da Kitplan para transporte das peças',
   },
 ]
-
-function Card({ item, i }: { item: Item; i: number }) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 40, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-8%' }}
-      transition={{ duration: 0.9, ease: EASE, delay: (i % 3) * 0.08 }}
-      className={`group relative min-h-[280px] overflow-hidden rounded-3xl bg-navy-800 ring-1 ring-white/10 ${item.className}`}
-    >
-      <img
-        src={item.img}
-        alt={item.alt}
-        loading="lazy"
-        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06] ${item.pos ?? ''}`}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/55 to-navy/0" />
-      <div className="relative flex h-full flex-col justify-between p-6 sm:p-7">
-        <span className="display self-start rounded-full bg-white/10 px-3 py-1 text-[12px] text-white/80 ring-1 ring-white/15 backdrop-blur">
-          {item.n}
-        </span>
-        <div className="mt-auto pt-24">
-          <h3 className="display text-[22px] text-white">{item.title}</h3>
-          <p className="mt-2 max-w-[440px] text-[15px] leading-relaxed text-white/70">{item.text}</p>
-        </div>
-      </div>
-    </motion.article>
-  )
-}
+const DURATION = 5500
 
 export function Services() {
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const lb = useLightbox()
+
+  useEffect(() => {
+    if (paused) return
+    const t = setTimeout(() => setActive((a) => (a + 1) % services.length), DURATION)
+    return () => clearTimeout(t)
+  }, [active, paused])
+
+  const s = services[active]
+  const media = services.map((x) => ({ src: img(x.image), alt: x.alt, caption: x.title }))
+
   return (
-    <section id="solucoes" className="grain relative overflow-hidden bg-navy py-28 text-white sm:py-32">
-      <div className="pointer-events-none absolute top-0 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-brand/30 blur-[140px]" />
-      <div className="container-x relative">
-        <SectionHeading
+    <section id="solucoes" className="section bg-navy text-white">
+      <div className="container-x">
+        <SectionTitle
           tone="dark"
-          eyebrow="Soluções"
-          title="Do plano de corte à peça pronta, cada etapa com cuidado"
-          highlight={['peça', 'pronta,']}
-          subtitle="Corte, usinagem, fitagem e organização pensados para facilitar o seu trabalho depois. Você recebe o material pronto para dar sequência à produção."
+          title="Do plano de corte à peça pronta"
+          text="Corte, usinagem, fitagem e organização pensados para facilitar o seu trabalho. Você recebe o material pronto para a montagem."
         />
 
-        <div className="mt-16 grid auto-rows-[minmax(280px,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((it, i) => (
-            <Card key={it.n} item={it} i={i} />
-          ))}
-
-          {/* card sem imagem: como enviar o projeto */}
-          <motion.article
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-8%' }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
-            className="relative overflow-hidden rounded-3xl bg-brand p-6 sm:col-span-2 sm:p-7"
+        <div
+          className="mt-14 grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {/* Foto do serviço ativo, troca sozinha */}
+          <button
+            onClick={() => lb.open(media, active)}
+            aria-label={`Ampliar foto: ${s.title}`}
+            className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-navy-900 lg:aspect-[5/4]"
           >
-            <div className="absolute -top-20 -right-20 size-64 rounded-full bg-white/10 blur-2xl" />
-            <span className="display rounded-full bg-white/15 px-3 py-1 text-[12px] text-white/90">06</span>
-            <h3 className="display mt-6 text-[22px]">Envie o projeto do seu jeito</h3>
-            <p className="mt-2 max-w-[460px] text-[15px] leading-relaxed text-white/80">
-              Mande seu plano de corte, lista de peças ou projeto. Nossa equipe confere tudo e retorna com o orçamento.
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {[
-                { icon: MessageCircle, t: 'WhatsApp' },
-                { icon: Cloud, t: 'CorteCloud' },
-                { icon: FileText, t: 'Plano de corte / lista de peças' },
-              ].map(({ icon: Icon, t }) => (
-                <li key={t} className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-2 text-[13.5px] ring-1 ring-white/20">
-                  <Icon className="size-4 text-orange" /> {t}
+            <AnimatePresence initial={false}>
+              <motion.img
+                key={active}
+                src={img(s.image)}
+                alt={s.alt}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.9, ease: 'easeInOut' }}
+                className="kenburns absolute inset-0 h-full w-full object-cover"
+              />
+            </AnimatePresence>
+          </button>
+
+          {/* Lista de serviços */}
+          <ul className="flex flex-col">
+            {services.map((item, k) => {
+              const on = k === active
+              return (
+                <li key={item.title} className="border-b border-white/10 last:border-b-0">
+                  <button onClick={() => setActive(k)} className="group flex w-full items-baseline gap-5 py-5 text-left" aria-expanded={on}>
+                    <span className={`display w-7 shrink-0 text-[15px] tabular-nums transition-colors ${on ? 'text-orange' : 'text-white/35'}`}>
+                      {String(k + 1).padStart(2, '0')}
+                    </span>
+                    <span className="flex-1">
+                      <span className={`display block text-[clamp(1.2rem,1.9vw,1.5rem)] transition-colors ${on ? 'text-white' : 'text-white/55 group-hover:text-white/85'}`}>
+                        {item.title}
+                      </span>
+                      <AnimatePresence initial={false}>
+                        {on && (
+                          <motion.span
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.45, ease: EASE }}
+                            className="block overflow-hidden"
+                          >
+                            <span className="block pt-2.5 text-[15.5px] leading-relaxed text-white/75">{item.text}</span>
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </span>
+                  </button>
                 </li>
-              ))}
-            </ul>
-          </motion.article>
+              )
+            })}
+          </ul>
+        </div>
+
+        <div className="mt-16 flex flex-col items-center gap-5 rounded-2xl bg-white/[0.06] px-6 py-8 text-center sm:px-10 lg:flex-row lg:justify-between lg:text-left">
+          <div>
+            <p className="display text-[20px]">Envie o projeto do seu jeito</p>
+            <p className="mt-1.5 text-[15.5px] text-white/75">Plano de corte, lista de peças ou projeto pelo CorteCloud. Nossa equipe confere tudo e retorna com o orçamento.</p>
+          </div>
+          <Button href={whatsappLink('Olá, Kitplan! Quero enviar um projeto para orçamento.')} external className="shrink-0" icon={<WhatsAppIcon className="size-[18px]" />}>
+            Enviar meu projeto
+          </Button>
         </div>
       </div>
     </section>

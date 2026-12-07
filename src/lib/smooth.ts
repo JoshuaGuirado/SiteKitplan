@@ -31,7 +31,7 @@ export function scrollToHash(hash: string) {
   else target.scrollIntoView({ behavior: 'smooth' })
 }
 
-export function onAnchorClick(e: React.MouseEvent<HTMLAnchorElement>) {
+export function onAnchorClick(e: React.MouseEvent<HTMLElement>) {
   const href = e.currentTarget.getAttribute('href')
   if (href && href.startsWith('#')) {
     e.preventDefault()

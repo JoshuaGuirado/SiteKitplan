@@ -26,32 +26,33 @@ npm run preview   # serve a versão final localmente
 
 | O quê | Arquivo |
 | --- | --- |
-| **Número do WhatsApp**, Instagram, cidade e link do Maps | `src/lib/config.ts` |
+| **Número do WhatsApp**, Instagram, **endereço do mapa** | `src/lib/config.ts` |
 | Mensagem padrão enviada pelo WhatsApp | `src/lib/config.ts` (`DEFAULT_MESSAGE`) |
 | Ordem das seções | `src/App.tsx` |
 | Textos de cada seção | `src/components/*.tsx` |
 | Cores e fontes da marca | `src/index.css` (`@theme`) |
-| Fotos | `public/images/` (formato `.webp`) |
+| Fotos e vídeos | `public/images/` (`.webp`) e `public/videos/` (`.mp4`) |
 | Logos e favicon | `public/brand/` e `public/favicon.svg` |
+
+Para o mapa apontar o local exato, troque `mapsQuery` em `src/lib/config.ts` pelo endereço completo (ex.: `Rua Exemplo, 123 - Paiçandu - PR`).
 
 O número do WhatsApp vai no formato internacional, só com números: `55` + DDD + número (ex.: `5544999999999`).
 
 ## Seções
 
-1. Hero com a promessa principal e foto da fábrica no formato do selo da marca
-2. Faixa animada com os serviços
-3. Quem é a Kitplan
-4. Dores do marceneiro e como a Kitplan resolve
-5. Soluções (corte, CNC, fitagem, organização e embalagem)
-6. Como funciona, em 5 etapas
-7. Estrutura: galeria horizontal da fábrica
-8. Ambientes montados com as peças
-9. Diferenciais
-10. Para quem é, com abas por perfil e CTA próprio para cada um
-11. Comparativo: produzir tudo internamente ou com a Kitplan
-12. Perguntas frequentes
-13. Formulário de orçamento, que monta a mensagem e abre o WhatsApp
-14. Rodapé e botão flutuante do WhatsApp
+1. Topo com fotos da fábrica trocando sozinhas (no celular, fotos verticais da equipe)
+2. A Kitplan: apresentação e fotos que ampliam ao clicar
+3. Para marceneiros e lojistas: 6 situações; cada card abre uma janela com o problema, a solução e um botão de WhatsApp
+4. Soluções: os serviços trocam sozinhos, com foto de cada um
+5. Como funciona, em 5 etapas
+6. Estrutura: duas faixas de fotos da fábrica passando sozinhas (clique para ampliar)
+7. Ambientes: vídeos curtos que tocam sozinhos, sem som
+8. Por que escolher a Kitplan
+9. Para quem é: abas por perfil, que também trocam sozinhas
+10. Comparativo e perguntas frequentes
+11. Formulário de orçamento, que monta a mensagem e abre o WhatsApp
+12. Mapa do Google Maps com botão "Como chegar"
+13. Rodapé e botão flutuante do WhatsApp
 
 ## Deploy na Vercel
 

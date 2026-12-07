@@ -1,46 +1,42 @@
-import { ArrowUpRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-type Variant = 'primary' | 'ghost' | 'blue' | 'dark'
+type Variant = 'orange' | 'blue' | 'navy' | 'light' | 'outline-light' | 'outline-dark'
 
 const styles: Record<Variant, string> = {
-  primary: 'bg-orange text-navy hover:bg-[#ffbd66] shadow-[0_10px_30px_-10px_rgba(247,173,80,0.65)]',
-  blue: 'bg-brand text-white hover:bg-brand-400 shadow-[0_10px_30px_-12px_rgba(0,71,187,0.7)]',
-  dark: 'bg-navy text-white hover:bg-navy-800',
-  ghost: 'bg-white/5 text-white ring-1 ring-inset ring-white/20 hover:bg-white/10 backdrop-blur',
+  orange: 'bg-orange text-navy hover:bg-orange-600',
+  blue: 'bg-brand text-white hover:bg-brand-700',
+  navy: 'bg-navy text-white hover:bg-navy-900',
+  light: 'bg-white text-navy hover:bg-paper',
+  'outline-light': 'text-white ring-1 ring-inset ring-white/50 hover:bg-white hover:text-navy',
+  'outline-dark': 'text-navy ring-1 ring-inset ring-navy/25 hover:bg-navy hover:text-white',
 }
 
-export function Button({
-  href,
-  children,
-  variant = 'primary',
-  icon,
-  className = '',
-  external,
-  onClick,
-}: {
-  href: string
+type Props = {
   children: ReactNode
   variant?: Variant
   icon?: ReactNode
   className?: string
+  href?: string
   external?: boolean
-  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void
-}) {
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void
+  type?: 'button' | 'submit'
+}
+
+export function Button({ href, children, variant = 'orange', icon, className = '', external, onClick, type = 'button' }: Props) {
+  const cls = `inline-flex h-12 items-center justify-center gap-2.5 rounded-xl px-6 text-[15px] font-semibold transition-colors duration-200 active:translate-y-px ${styles[variant]} ${className}`
+  if (href) {
+    return (
+      <a href={href} onClick={onClick} className={cls} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {icon}
+        {children}
+      </a>
+    )
+  }
   return (
-    <a
-      href={href}
-      onClick={onClick}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3.5 text-[15px] font-semibold transition-[background-color,transform,box-shadow] duration-300 active:scale-[0.97] ${styles[variant]} ${className}`}
-    >
+    <button type={type} onClick={onClick} className={cls}>
       {icon}
-      <span className="relative">{children}</span>
-      <span className="relative grid size-6 place-items-center overflow-hidden rounded-full bg-black/10">
-        <ArrowUpRight className="size-3.5 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-6 group-hover:translate-x-6" />
-        <ArrowUpRight className="absolute size-3.5 -translate-x-6 translate-y-6 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0 group-hover:translate-y-0" />
-      </span>
-    </a>
+      {children}
+    </button>
   )
 }
 
