@@ -1,2 +1,60 @@
-# SiteKitplan
-SiteKitplan
+# Kitplan · Landing page
+
+Landing page institucional da **Kitplan**, indústria moveleira de Paiçandu (PR) que entrega materiais em MDF cortados sob medida, organizados e embalados para marceneiros, marcenarias, lojas de planejados e empresas moveleiras de Maringá e região.
+
+> Você projeta. A Kitplan prepara. Você monta.
+
+## Stack
+
+- [Vite](https://vite.dev) + React + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Motion](https://motion.dev) (antigo Framer Motion) para as animações
+- [Lenis](https://lenis.darkroom.engineering) para a rolagem suave
+- Ícones: [lucide-react](https://lucide.dev)
+- Fontes: Archivo (títulos) e Figtree (textos), substitutas gratuitas da Cairoli e da Mr Eaves do manual da marca
+
+## Como rodar
+
+```bash
+npm install
+npm run dev       # ambiente de desenvolvimento (http://localhost:5173)
+npm run build     # gera a versão final em /dist
+npm run preview   # serve a versão final localmente
+```
+
+## Onde editar
+
+| O quê | Arquivo |
+| --- | --- |
+| **Número do WhatsApp**, Instagram, cidade e link do Maps | `src/lib/config.ts` |
+| Mensagem padrão enviada pelo WhatsApp | `src/lib/config.ts` (`DEFAULT_MESSAGE`) |
+| Ordem das seções | `src/App.tsx` |
+| Textos de cada seção | `src/components/*.tsx` |
+| Cores e fontes da marca | `src/index.css` (`@theme`) |
+| Fotos | `public/images/` (formato `.webp`) |
+| Logos e favicon | `public/brand/` e `public/favicon.svg` |
+
+O número do WhatsApp vai no formato internacional, só com números: `55` + DDD + número (ex.: `5544999999999`).
+
+## Seções
+
+1. Hero com a promessa principal e foto da fábrica no formato do selo da marca
+2. Faixa animada com os serviços
+3. Quem é a Kitplan
+4. Dores do marceneiro e como a Kitplan resolve
+5. Soluções (corte, CNC, fitagem, organização e embalagem)
+6. Como funciona, em 5 etapas
+7. Estrutura: galeria horizontal da fábrica
+8. Ambientes montados com as peças
+9. Diferenciais
+10. Para quem é, com abas por perfil e CTA próprio para cada um
+11. Comparativo: produzir tudo internamente ou com a Kitplan
+12. Perguntas frequentes
+13. Formulário de orçamento, que monta a mensagem e abre o WhatsApp
+14. Rodapé e botão flutuante do WhatsApp
+
+## Deploy na Vercel
+
+1. Importe o repositório em [vercel.com/new](https://vercel.com/new).
+2. A Vercel detecta o Vite sozinha: build `npm run build`, pasta de saída `dist`.
+3. Clique em **Deploy**. O `vercel.json` já configura o cache das imagens.
