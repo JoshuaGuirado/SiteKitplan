@@ -51,7 +51,7 @@ function Row({ items, offset, reverse, className, dur }: { items: MediaItem[]; o
 
 export function Structure() {
   return (
-    <section id="estrutura" className="section overflow-hidden bg-paper">
+    <section id="estrutura" className="section overflow-hidden bg-mist">
       <div className="container-x">
         <SectionTitle
           title="Estrutura industrial perto da sua marcenaria"

@@ -27,9 +27,10 @@ function AutoVideo({ src, poster }: { src: string; poster: string }) {
 export function Results() {
   const lb = useLightbox()
   return (
-    <section className="section bg-white">
+    <section className="section bg-navy-900">
       <div className="container-x">
         <SectionTitle
+          tone="dark"
           title="Peças precisas viram ambientes completos"
           text="Quando a medida sai certa desde o início, todo o resto flui melhor: encaixe, acabamento e montagem no cliente final."
         />
@@ -42,7 +43,7 @@ export function Results() {
               <button
                 onClick={() => lb.open(items, k)}
                 aria-label={`Ampliar: ${m.caption}`}
-                className="group relative block aspect-[9/16] w-full overflow-hidden rounded-xl bg-paper"
+                className="group relative block aspect-[9/16] w-full overflow-hidden rounded-xl bg-navy"
               >
                 {m.video ? (
                   <AutoVideo src={m.video} poster={m.src} />
@@ -50,7 +51,7 @@ export function Results() {
                   <img src={m.src} alt={m.alt} loading="lazy" className="kenburns h-full w-full object-cover [animation-direction:alternate] [animation-iteration-count:infinite]" />
                 )}
               </button>
-              <figcaption className="mt-3 text-center text-[14.5px] font-medium text-navy">{m.caption}</figcaption>
+              <figcaption className="mt-3 text-center text-[14.5px] font-medium text-white/80">{m.caption}</figcaption>
             </figure>
           ))}
         </div>

@@ -20,40 +20,50 @@ export function Differentials() {
   const photo = { src: img('a-operator-mask'), alt: 'Colaborador da Kitplan no painel de controle da máquina' }
 
   return (
-    <section id="diferenciais" className="bg-white">
-      <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        {/* Bloco azul da marca */}
-        <div className="flex flex-col bg-brand text-white">
-          <div className="px-6 pt-20 pb-10 sm:px-10 lg:pt-28 lg:pr-12 lg:pl-[max(2rem,calc((100vw-1180px)/2+2rem))]">
-            <Fade>
-              <h2 className="h2 text-balance">Por que marceneiros escolhem a Kitplan</h2>
-              <p className="lead mt-5 max-w-[440px] text-white/85">
-                Confiança, precisão e capacidade produtiva para você crescer sem aumentar a sua estrutura.
-              </p>
-              <Button href={whatsappLink()} external className="mt-8" icon={<WhatsAppIcon className="size-[18px]" />}>
+    <section id="diferenciais" className="section bg-mist">
+      <div className="container-x">
+        {/* Topo: bloco azul da marca + foto */}
+        <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+          <Fade className="flex flex-col justify-center rounded-2xl bg-brand px-7 py-12 text-center text-white sm:px-12 lg:py-16 lg:text-left">
+            <h2 className="h2 text-balance">Por que marceneiros escolhem a Kitplan</h2>
+            <p className="lead mx-auto mt-5 max-w-[460px] text-white/85 lg:mx-0">
+              Confiança, precisão e capacidade produtiva para você crescer sem aumentar a sua estrutura.
+            </p>
+            <div className="mt-8">
+              <Button href={whatsappLink()} external icon={<WhatsAppIcon className="size-[18px]" />}>
                 Solicite seu orçamento
               </Button>
-            </Fade>
-          </div>
-          <button onClick={() => lb.open([photo], 0)} aria-label="Ampliar foto" className="relative mt-auto block min-h-[280px] flex-1 overflow-hidden">
-            <img src={photo.src} alt={photo.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_35%]" />
-          </button>
+            </div>
+          </Fade>
+
+          <Fade delay={0.08} className="h-full">
+            <button
+              onClick={() => lb.open([photo], 0)}
+              aria-label="Ampliar foto"
+              className="group relative block h-[340px] w-full overflow-hidden rounded-2xl sm:h-[420px] lg:h-full lg:min-h-[400px]"
+            >
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_40%] transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+            </button>
+          </Fade>
         </div>
 
-        {/* Lista */}
-        <div className="px-6 py-16 sm:px-10 lg:py-28 lg:pr-[max(2rem,calc((100vw-1180px)/2+2rem))] lg:pl-16">
-          <ol className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-            {list.map((d, k) => (
-              <li key={d.title}>
-                <Fade delay={(k % 2) * 0.06}>
-                  <span className="display text-[15px] text-orange-600 tabular-nums">{String(k + 1).padStart(2, '0')}</span>
-                  <h3 className="display mt-2 text-[19px] text-navy">{d.title}</h3>
-                  <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{d.text}</p>
-                </Fade>
-              </li>
-            ))}
-          </ol>
-        </div>
+        {/* Tópicos em cards */}
+        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {list.map((d, k) => (
+            <li key={d.title}>
+              <Fade delay={(k % 4) * 0.05} className="h-full rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(10,26,63,0.06)] sm:p-7">
+                <span className="display text-[28px] leading-none text-orange-600 tabular-nums">{String(k + 1).padStart(2, '0')}</span>
+                <h3 className="display mt-4 text-[18px] text-navy">{d.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{d.text}</p>
+              </Fade>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

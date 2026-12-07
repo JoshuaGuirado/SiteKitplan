@@ -11,14 +11,14 @@ const rows = [
 
 export function Comparison() {
   return (
-    <section className="section bg-white">
+    <section className="section bg-mist">
       <div className="container-x">
         <SectionTitle
           title="Produzir tudo sozinho ou contar com a Kitplan?"
           text="Terceirizar o corte não é perder controle: é ganhar tempo e previsibilidade para fazer a sua marcenaria crescer."
         />
 
-        <Fade className="mx-auto mt-12 max-w-[920px] overflow-hidden rounded-2xl border border-line">
+        <Fade className="mx-auto mt-12 max-w-[920px] overflow-hidden rounded-2xl border border-line bg-white">
           <div className="grid grid-cols-2 text-[13px] font-bold tracking-wide uppercase sm:text-[14px]">
             <div className="bg-paper px-4 py-4 text-muted sm:px-7">Produzindo internamente</div>
             <div className="bg-navy px-4 py-4 text-orange sm:px-7">Com a Kitplan</div>

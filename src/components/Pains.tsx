@@ -11,6 +11,7 @@ type Pain = {
   title: string
   short: string
   image: string
+  pos?: string
   problem: string
   solution: string
   gains: string[]
@@ -21,6 +22,7 @@ const pains: Pain[] = [
     title: 'Produção no limite',
     short: 'Vende bem, mas a oficina não dá conta de tudo.',
     image: 'a-cnc-back',
+    pos: '50% 32%',
     problem:
       'O cliente aprova o projeto, mas a fila de produção já está cheia. Cada novo pedido vira hora extra, atraso ou um orçamento que você deixa de fechar.',
     solution:
@@ -50,7 +52,8 @@ const pains: Pain[] = [
   {
     title: 'Erro de medida e retrabalho',
     short: 'Uma peça errada atrasa a montagem inteira.',
-    image: 'a-hands',
+    image: 'a-spindle',
+    pos: '50% 45%',
     problem:
       'Corte manual e máquinas desreguladas geram peças fora de medida. O resultado é desperdício de chapa, retrabalho e montagem que não encaixa.',
     solution:
@@ -71,6 +74,7 @@ const pains: Pain[] = [
     title: 'Agenda lotada no fim de ano',
     short: 'Recusar cliente na alta temporada dói.',
     image: 'a-operator-boards',
+    pos: '50% 20%',
     problem:
       'No fim de ano e nas datas de maior procura, a demanda passa da capacidade da oficina. Sem estrutura extra, o jeito é recusar pedidos.',
     solution:
@@ -84,7 +88,7 @@ export function Pains() {
   const p = open !== null ? pains[open] : null
 
   return (
-    <section id="para-marceneiros" className="section bg-paper">
+    <section id="para-marceneiros" className="section bg-mist">
       <div className="container-x">
         <SectionTitle
           title="Você vende. O cliente aprova. Mas a produção já está no limite?"
@@ -104,6 +108,7 @@ export function Pains() {
                     src={img(item.image)}
                     alt=""
                     loading="lazy"
+                    style={{ objectPosition: item.pos }}
                     className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                   />
                 </div>
@@ -124,7 +129,7 @@ export function Pains() {
       <Modal open={p !== null} onClose={() => setOpen(null)} label={p?.title ?? ''}>
         {p && (
           <div className="grid md:grid-cols-[0.9fr_1.1fr]">
-            <img src={img(p.image)} alt="" className="h-56 w-full object-cover md:h-full md:max-h-[620px]" />
+            <img src={img(p.image)} alt="" style={{ objectPosition: p.pos }} className="h-56 w-full object-cover md:h-full md:max-h-[620px]" />
             <div className="p-6 sm:p-9">
               <h3 className="display pr-10 text-[clamp(1.5rem,2.6vw,2rem)] text-navy">{p.title}</h3>
 

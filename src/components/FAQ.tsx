@@ -33,10 +33,10 @@ const faqs = [
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="section bg-paper">
+    <section id="faq" className="section bg-white">
       <div className="container-x">
         <SectionTitle title="Perguntas frequentes" />
-        <Fade className="mx-auto mt-12 max-w-[820px] divide-y divide-line rounded-2xl bg-white px-6 sm:px-9">
+        <Fade className="mx-auto mt-12 max-w-[820px] divide-y divide-line rounded-2xl border border-line bg-white px-6 sm:px-9">
           {faqs.map((f, k) => {
             const on = open === k
             return (

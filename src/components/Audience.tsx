@@ -56,11 +56,11 @@ export function Audience() {
   const p = profiles[active]
 
   return (
-    <section id="para-quem" className="section bg-paper">
+    <section id="para-quem" className="section bg-white">
       <div className="container-x">
         <SectionTitle title="Uma extensão da operação de quem trabalha com móveis" text="A Kitplan atende diferentes perfis do setor moveleiro, sempre com o mesmo compromisso: precisão e agilidade." />
 
-        <div role="tablist" className="mx-auto mt-12 grid max-w-max grid-cols-2 gap-1 rounded-xl bg-white p-1.5 shadow-[0_1px_2px_rgba(10,26,63,0.06)] md:flex">
+        <div role="tablist" className="mx-auto mt-12 grid max-w-max grid-cols-2 gap-1 rounded-xl bg-mist p-1.5 md:flex">
           {profiles.map((pr, k) => (
             <button
               key={pr.tab}
@@ -78,7 +78,7 @@ export function Audience() {
           ))}
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-2xl bg-white">
+        <div className="mt-10 overflow-hidden rounded-2xl bg-mist">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={active}
