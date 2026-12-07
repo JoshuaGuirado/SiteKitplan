@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { Fade, SectionTitle } from './ui/Fade'
 import { Button, WhatsAppIcon } from './ui/Button'
 import { whatsappLink } from '../lib/config'
+import { useAutoCycle } from '../lib/useAutoCycle'
 
 const steps = [
   { title: 'Você envia o projeto', text: 'Plano de corte, lista de peças ou projeto, pelo WhatsApp ou pelo CorteCloud.' },
@@ -13,15 +13,11 @@ const steps = [
 ]
 
 export function Process() {
-  // destaque que percorre as etapas sozinho
-  const [active, setActive] = useState(0)
-  useEffect(() => {
-    const t = setInterval(() => setActive((a) => (a + 1) % steps.length), 2600)
-    return () => clearInterval(t)
-  }, [])
+  // destaque que percorre as etapas sozinho, a partir do 1 quando o bloco aparece
+  const { ref, active } = useAutoCycle(steps.length, 2600)
 
   return (
-    <section id="como-funciona" className="section bg-white">
+    <section id="como-funciona" ref={ref} className="section bg-white">
       <div className="container-x">
         <SectionTitle title="Do clique à entrega, sem complicação" text="Um processo simples, em cinco etapas, para você terceirizar a parte pesada da produção com segurança." />
 

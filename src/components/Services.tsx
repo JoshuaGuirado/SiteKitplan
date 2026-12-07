@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { EASE, SectionTitle } from './ui/Fade'
 import { useLightbox } from './ui/Lightbox'
 import { Button, WhatsAppIcon } from './ui/Button'
 import { img } from '../lib/img'
 import { whatsappLink } from '../lib/config'
+import { useAutoCycle } from '../lib/useAutoCycle'
 
 const services = [
   {
@@ -41,21 +42,15 @@ const services = [
 const DURATION = 5500
 
 export function Services() {
-  const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const { ref, active, setActive } = useAutoCycle(services.length, DURATION, { paused })
   const lb = useLightbox()
-
-  useEffect(() => {
-    if (paused) return
-    const t = setTimeout(() => setActive((a) => (a + 1) % services.length), DURATION)
-    return () => clearTimeout(t)
-  }, [active, paused])
 
   const s = services[active]
   const media = services.map((x) => ({ src: img(x.image), alt: x.alt, caption: x.title }))
 
   return (
-    <section id="solucoes" className="section bg-navy text-white">
+    <section id="solucoes" ref={ref} className="section bg-navy text-white">
       <div className="container-x">
         <SectionTitle
           tone="dark"

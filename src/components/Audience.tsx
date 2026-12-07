@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { EASE, SectionTitle } from './ui/Fade'
 import { Button, WhatsAppIcon } from './ui/Button'
 import { useLightbox } from './ui/Lightbox'
 import { img } from '../lib/img'
 import { whatsappLink } from '../lib/config'
+import { useAutoCycle } from '../lib/useAutoCycle'
 
 const profiles = [
   {
@@ -42,21 +43,15 @@ const profiles = [
 ]
 
 export function Audience() {
-  const [active, setActive] = useState(0)
-  const [auto, setAuto] = useState(true)
-  const lb = useLightbox()
-
   // troca de perfil sozinha até a pessoa escolher um
-  useEffect(() => {
-    if (!auto) return
-    const t = setTimeout(() => setActive((a) => (a + 1) % profiles.length), 7000)
-    return () => clearTimeout(t)
-  }, [active, auto])
+  const [auto, setAuto] = useState(true)
+  const { ref, active, setActive } = useAutoCycle(profiles.length, 7000, { paused: !auto, resetOnEnter: auto })
+  const lb = useLightbox()
 
   const p = profiles[active]
 
   return (
-    <section id="para-quem" className="section bg-white">
+    <section id="para-quem" ref={ref} className="section bg-white">
       <div className="container-x">
         <SectionTitle title="Uma extensão da operação de quem trabalha com móveis" text="A Kitplan atende diferentes perfis do setor moveleiro, sempre com o mesmo compromisso: precisão e agilidade." />
 
