@@ -3,24 +3,22 @@ import { useLightbox, type MediaItem } from './ui/Lightbox'
 import { img } from '../lib/img'
 
 const wide: MediaItem[] = [
-  { src: img('f-floor'), alt: 'Parque fabril da Kitplan com chapas, empilhadeira e linha de produção' },
-  { src: img('f-racks'), alt: 'Porta-paletes com estoque de chapas de MDF' },
-  { src: img('f-cnc-area'), alt: 'Setor de corte com CNC e serra esquadrejadeira' },
-  { src: img('f-stacks'), alt: 'Peças cortadas e separadas em lotes' },
-  { src: img('f-machines'), alt: 'Máquinas do setor de usinagem e fitagem' },
-  { src: img('f-hall'), alt: 'Galpão da Kitplan em Paiçandu' },
-  { src: img('f-forklift'), alt: 'Empilhadeira movimentando material na fábrica' },
+  { src: img('w-cnc'), alt: 'Centro de usinagem CNC com chapas de MDF' },
+  { src: img('w-racks'), alt: 'Porta-paletes com estoque organizado de chapas de MDF' },
+  { src: img('w-saw'), alt: 'Serra esquadrejadeira no setor de corte' },
+  { src: img('w-cnc-2'), alt: 'Mesa e cabeçotes da CNC' },
+  { src: img('w-racks-2'), alt: 'Estoque de chapas no galpão da Kitplan' },
 ]
 
 const tall: MediaItem[] = [
   { src: img('a-cnc-wide'), alt: 'Máquina CNC em operação' },
-  { src: img('a-edge-worker'), alt: 'Colaborador operando a coladeira de bordas' },
-  { src: img('a-spindle'), alt: 'Cabeçote da CNC furando painel de MDF' },
-  { src: img('a-edge-man'), alt: 'Colaborador ao lado da coladeira de bordas' },
+  { src: img('a-edge-man'), alt: 'Colaborador da Kitplan na coladeira de bordas' },
+  { src: img('a-spindle'), alt: 'Cabeçote da CNC usinando painel de MDF' },
+  { src: img('a-edge-wide'), alt: 'Colaborador da Kitplan conferindo peça na coladeira' },
   { src: img('a-cnc-panel'), alt: 'CNC usinando painel' },
-  { src: img('a-brush'), alt: 'Detalhe da CNC com escova de aspiração' },
-  { src: img('a-forklift'), alt: 'Operador de empilhadeira da Kitplan' },
-  { src: img('f-exterior'), alt: 'Fachada do galpão da Kitplan' },
+  { src: img('a-team-cnc'), alt: 'Colaborador da Kitplan no painel da CNC' },
+  { src: img('a-edgebander'), alt: 'Coladeira de bordas industrial' },
+  { src: img('a-cnc-red'), alt: 'Centro de usinagem CNC' },
   { src: img('a-cnc-back'), alt: 'Colaborador da Kitplan na mesa da CNC' },
 ]
 
@@ -55,7 +53,7 @@ export function Structure() {
       <div className="container-x">
         <SectionTitle
           title="Estrutura industrial perto da sua marcenaria"
-          text="Capacidade produtiva para atender desde marceneiros autônomos até grandes marcenarias, com padrão de fábrica em cada pedido. Clique nas fotos para ampliar."
+          text="Capacidade produtiva para atender desde marceneiros autônomos até grandes marcenarias, com padrão de fábrica em cada pedido."
         />
       </div>
 

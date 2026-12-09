@@ -3,15 +3,15 @@ import { useLightbox, type MediaItem } from './ui/Lightbox'
 import { img } from '../lib/img'
 
 const photos: MediaItem[] = [
-  { src: img('a-team-cnc'), alt: 'Colaborador da Kitplan operando a máquina CNC' },
-  { src: img('a-operator-boards'), alt: 'Colaborador conferindo peças de MDF cortadas' },
-  { src: img('a-edge-hand'), alt: 'Peça passando pela coladeira de bordas' },
+  { src: img('a-cnc-back'), alt: 'Colaborador da Kitplan na mesa da máquina CNC' },
+  { src: img('a-edge-man'), alt: 'Colaborador da Kitplan na coladeira de bordas' },
+  { src: img('a-cnc-wide'), alt: 'Máquina CNC da Kitplan em operação' },
 ]
 
 const points = [
-  { title: 'Extensão da sua operação', text: 'Atuamos como o braço industrial da sua marcenaria ou loja, sem você precisar investir em máquinas ou espaço.' },
-  { title: 'Foco no que gera valor', text: 'Enquanto preparamos as peças, você concentra energia nas vendas, nos projetos e na montagem.' },
-  { title: 'Perto de você', text: 'Fábrica em Paiçandu, ao lado de Maringá: menos espera, menos frete e contato direto com quem produz.' },
+  { title: 'Extensão da sua produção', text: 'Nossa estrutura trabalha junto com a sua marcenaria, como se fosse parte dela.' },
+  { title: 'Mais possibilidades de venda', text: 'Você amplia o que pode oferecer aos seus clientes sem ampliar a sua estrutura.' },
+  { title: 'Precisão industrial', text: 'Corte e usinagem com tecnologia de fábrica, com o mesmo padrão do primeiro ao último pedido.' },
 ]
 
 export function About() {
@@ -21,13 +21,12 @@ export function About() {
       <div className="container-x">
         <Fade className="mx-auto max-w-[820px] text-center">
           <h2 className="h2 text-balance text-navy">
-            A Kitplan não vende apenas materiais.{' '}
-            <span className="text-brand">Entrega praticidade, produtividade e agilidade</span> para quem trabalha com móveis.
+            A Kitplan vai além do fornecimento de materiais e do corte.{' '}
+            <span className="text-brand">Somos uma extensão da capacidade produtiva do marceneiro.</span>
           </h2>
           <p className="lead mx-auto mt-6 max-w-[640px] text-pretty text-muted">
-            Somos uma indústria do setor moveleiro em Paiçandu (PR), especializada no fornecimento de materiais para marceneiros, lojistas e
-            empresas de móveis. Seu projeto chega até nós e volta em peças cortadas nas medidas certas, organizadas e embaladas, prontas para seguir
-            para a montagem.
+            Somos uma indústria do setor moveleiro em Paiçandu (PR). Nossa estrutura permite que marceneiros, lojas e empresas de móveis ofereçam
+            soluções que, muitas vezes, não conseguiriam executar com seus próprios recursos, e recebam tudo cortado sob medida, organizado e embalado.
           </p>
         </Fade>
 

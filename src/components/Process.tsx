@@ -8,8 +8,8 @@ const steps = [
   { title: 'Você envia o projeto', text: 'Plano de corte, lista de peças ou projeto, pelo WhatsApp ou pelo CorteCloud.' },
   { title: 'Recebe o orçamento', text: 'Conferimos medidas, materiais e acabamentos e passamos valor e prazo.' },
   { title: 'A Kitplan produz', text: 'Corte, usinagem CNC e fitagem de bordas com estrutura industrial.' },
-  { title: 'Organizamos e embalamos', text: 'Peças separadas por projeto e protegidas para o transporte.' },
-  { title: 'Você monta e entrega', text: 'Com o material pronto, você foca na montagem e no seu cliente.' },
+  { title: 'Organizamos e embalamos', text: 'Peças organizadas e protegidas para o transporte.' },
+  { title: 'Você monta e entrega', text: 'Com o material pronto, você foca na montagem e no relacionamento com o cliente.' },
 ]
 
 export function Process() {
@@ -19,7 +19,7 @@ export function Process() {
   return (
     <section id="como-funciona" ref={ref} className="section bg-white">
       <div className="container-x">
-        <SectionTitle title="Do clique à entrega, sem complicação" text="Um processo simples, em cinco etapas, para você terceirizar a parte pesada da produção com segurança." />
+        <SectionTitle title="Do clique à entrega, sem complicação" text="Um processo simples, em cinco etapas, para ampliar a sua produção com segurança." />
 
         <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
           {steps.map((s, k) => {

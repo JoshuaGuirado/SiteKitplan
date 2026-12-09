@@ -8,10 +8,9 @@ import { onAnchorClick } from '../lib/smooth'
 
 // Desktop usa as fotos horizontais da fábrica; no celular, as verticais da equipe trabalhando.
 const slides = [
-  { desk: 'f-floor', mob: 'a-team-cnc', caption: 'Parque fabril em Paiçandu – PR' },
-  { desk: 'f-cnc-area', mob: 'a-cnc-red', caption: 'Usinagem CNC' },
-  { desk: 'f-racks', mob: 'a-operator-boards', caption: 'Estoque de chapas de MDF' },
-  { desk: 'f-forklift', mob: 'a-edge-wide', caption: 'Produção e expedição' },
+  { desk: 'w-cnc', mob: 'a-cnc-red', caption: 'Centro de usinagem CNC' },
+  { desk: 'w-racks', mob: 'a-team-cnc', caption: 'Estoque de chapas organizado' },
+  { desk: 'w-saw', mob: 'a-spindle', caption: 'Corte de precisão' },
 ]
 const DURATION = 6000
 

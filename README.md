@@ -40,16 +40,16 @@ O número do WhatsApp vai no formato internacional, só com números: `55` + DDD
 
 ## Seções
 
-1. Topo com fotos da fábrica trocando sozinhas (no celular, fotos verticais da equipe)
-2. A Kitplan: apresentação e fotos que ampliam ao clicar
-3. Para marceneiros e lojistas: 6 situações; cada card abre uma janela com o problema, a solução e um botão de WhatsApp
+1. Topo com fotos da fábrica trocando sozinhas, com foco nas máquinas
+2. A Kitplan: a Kitplan como extensão da capacidade produtiva do marceneiro
+3. Diferenciais: 6 possibilidades (plano de corte, móveis orgânicos, portas provençais, puxadores cava, usinagens especiais e trabalhos complexos); cada card abre uma janela com botão de WhatsApp
 4. Soluções: os serviços trocam sozinhos, com foto de cada um
 5. Como funciona, em 5 etapas
 6. Estrutura: duas faixas de fotos da fábrica passando sozinhas (clique para ampliar)
 7. Ambientes: vídeos curtos que tocam sozinhos, sem som
-8. Por que escolher a Kitplan
+8. Benefícios da parceria
 9. Para quem é: abas por perfil, que também trocam sozinhas
-10. Comparativo e perguntas frequentes
+10. Perguntas frequentes
 11. Formulário de orçamento, que monta a mensagem e abre o WhatsApp
 12. Mapa do Google Maps com botão "Como chegar"
 13. Rodapé e botão flutuante do WhatsApp

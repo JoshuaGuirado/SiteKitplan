@@ -5,7 +5,7 @@ import { Button, InstagramIcon, WhatsAppIcon } from './ui/Button'
 import { SITE, whatsappLink } from '../lib/config'
 import { onAnchorClick } from '../lib/smooth'
 
-const servicesOpts = ['Corte sob medida', 'Usinagem CNC', 'Fitagem de bordas', 'Organização e embalagem']
+const servicesOpts = ['Plano de corte', 'Corte sob medida', 'Usinagem CNC', 'Fitagem de bordas', 'Portas provençais', 'Puxador cava', 'Móveis orgânicos', 'Usinagens especiais']
 const perfis = ['Marceneiro autônomo', 'Marcenaria', 'Loja de planejados', 'Empresa moveleira', 'Outro']
 
 const field =

@@ -4,14 +4,13 @@ import { LightboxProvider } from './components/ui/Lightbox'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
-import { Pains } from './components/Pains'
+import { Opportunities } from './components/Opportunities'
 import { Services } from './components/Services'
 import { Process } from './components/Process'
 import { Structure } from './components/Structure'
 import { Results } from './components/Results'
 import { Differentials } from './components/Differentials'
 import { Audience } from './components/Audience'
-import { Comparison } from './components/Comparison'
 import { FAQ } from './components/FAQ'
 import { Contact } from './components/Contact'
 import { MapSection } from './components/MapSection'
@@ -30,14 +29,13 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Pains />
+        <Opportunities />
         <Services />
         <Process />
         <Structure />
         <Results />
         <Differentials />
         <Audience />
-        <Comparison />
         <FAQ />
         <Contact />
         <MapSection />

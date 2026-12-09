@@ -10,31 +10,25 @@ import { useAutoCycle } from '../lib/useAutoCycle'
 const services = [
   {
     title: 'Corte sob medida',
-    text: 'Chapas de MDF cortadas com precisão industrial a partir do seu plano de corte, nas medidas exatas do projeto.',
-    image: 'a-strips',
-    alt: 'Peças de MDF recém-cortadas na mesa da máquina',
+    text: 'Chapas de MDF cortadas com precisão a partir do plano de corte, nas medidas exatas do projeto.',
+    image: 'w-saw',
+    alt: 'Serra esquadrejadeira no setor de corte da Kitplan',
   },
   {
     title: 'Usinagem CNC',
-    text: 'Furações, rasgos e encaixes feitos na máquina, com repetibilidade da primeira à última peça.',
-    image: 'a-cnc-red',
-    alt: 'Máquina CNC da Kitplan usinando painel de MDF',
+    text: 'Furações, rasgos, rebaixos e encaixes feitos na máquina, com repetibilidade da primeira à última peça.',
+    image: 'w-cnc-2',
+    alt: 'Centro de usinagem CNC da Kitplan',
   },
   {
     title: 'Fitagem de bordas',
-    text: 'Acabamento das bordas na coladeira industrial, com fita bem aplicada e aparência de móvel de fábrica.',
+    text: 'Acabamento das bordas na coladeira industrial, com aparência de móvel de fábrica.',
     image: 'a-edgebander',
-    alt: 'Coladeira de bordas industrial em operação',
+    alt: 'Coladeira de bordas industrial',
   },
   {
-    title: 'Organização das peças',
-    text: 'Peças separadas e identificadas por projeto, para a montagem fluir sem caça ao material.',
-    image: 'f-stacks',
-    alt: 'Peças cortadas separadas em lotes por projeto',
-  },
-  {
-    title: 'Embalagem para transporte',
-    text: 'Material embalado e protegido, pronto para seguir para a sua marcenaria ou direto para a obra.',
+    title: 'Organização e embalagem',
+    text: 'Peças organizadas e embaladas para seguir protegidas até a sua marcenaria ou direto para a obra.',
     image: 'mock-box',
     alt: 'Embalagem da Kitplan para transporte das peças',
   },
@@ -121,7 +115,7 @@ export function Services() {
         <div className="mt-16 flex flex-col items-center gap-5 rounded-2xl bg-white/[0.06] px-6 py-8 text-center sm:px-10 lg:flex-row lg:justify-between lg:text-left">
           <div>
             <p className="display text-[20px]">Envie o projeto do seu jeito</p>
-            <p className="mt-1.5 text-[15.5px] text-white/75">Plano de corte, lista de peças ou projeto pelo CorteCloud. Nossa equipe confere tudo e retorna com o orçamento.</p>
+            <p className="mt-1.5 text-[15.5px] text-white/75">Plano de corte, lista de peças ou o projeto. Se precisar, a Kitplan elabora o plano de corte para você.</p>
           </div>
           <Button href={whatsappLink('Olá, Kitplan! Quero enviar um projeto para orçamento.')} external className="shrink-0" icon={<WhatsAppIcon className="size-[18px]" />}>
             Enviar meu projeto

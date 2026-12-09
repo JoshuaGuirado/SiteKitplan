@@ -9,9 +9,9 @@ import { getLenis, onAnchorClick } from '../lib/smooth'
 
 export const NAV = [
   { href: '#sobre', label: 'A Kitplan' },
+  { href: '#possibilidades', label: 'Diferenciais' },
   { href: '#solucoes', label: 'Soluções' },
   { href: '#como-funciona', label: 'Como funciona' },
-  { href: '#estrutura', label: 'Estrutura' },
   { href: '#para-quem', label: 'Para quem é' },
   { href: '#contato', label: 'Contato' },
 ]

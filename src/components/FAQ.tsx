@@ -5,38 +5,38 @@ import { EASE, Fade, SectionTitle } from './ui/Fade'
 
 const faqs = [
   {
-    q: 'Preciso ter máquinas ou estrutura de corte para trabalhar com a Kitplan?',
-    a: 'Não. Essa é justamente a proposta: a Kitplan faz o corte, a usinagem, a fitagem e a organização das peças. Você recebe o material pronto para dar sequência à montagem.',
+    q: 'Preciso ter máquinas para trabalhar com a Kitplan?',
+    a: 'Não. A Kitplan faz o corte, a usinagem e a fitagem, e entrega as peças organizadas e embaladas para você seguir com a montagem.',
   },
   {
-    q: 'Como envio o meu projeto?',
-    a: 'Você pode mandar o plano de corte, a lista de peças ou o projeto pelo WhatsApp ou pelo CorteCloud. Nossa equipe confere as informações e retorna com o orçamento.',
+    q: 'Vocês elaboram o plano de corte?',
+    a: 'Sim. Você pode enviar o plano de corte pronto ou mandar o projeto e a lista de peças, e a nossa equipe elabora o plano para você.',
   },
   {
-    q: 'Quais serviços estão incluídos?',
-    a: 'Corte sob medida, usinagem CNC, fitagem de bordas, organização das peças por projeto e embalagem para transporte.',
+    q: 'Quais serviços e trabalhos vocês fazem?',
+    a: 'Corte sob medida, usinagem CNC, fitagem de bordas, organização e embalagem, além de peças para móveis orgânicos, portas provençais, puxadores cava, usinagens especiais e trabalhos de maior complexidade.',
   },
   {
     q: 'Vocês atendem marceneiros autônomos e pedidos menores?',
-    a: 'Sim. Atendemos desde marceneiros autônomos até marcenarias, lojas de planejados e empresas moveleiras. Fale com a gente pelo WhatsApp e conte o tamanho do seu projeto.',
+    a: 'Sim. Atendemos desde marceneiros autônomos até marcenarias, lojas de planejados e empresas moveleiras. Fale com a gente pelo WhatsApp e conte sobre o seu projeto.',
   },
   {
     q: 'Qual é o prazo de produção?',
     a: 'O prazo depende do volume e dos acabamentos do projeto. Ele é informado junto com o orçamento, antes de qualquer peça entrar em produção.',
   },
   {
-    q: 'Onde a Kitplan fica e qual região vocês atendem?',
-    a: 'Nossa fábrica fica em Paiçandu (PR), ao lado de Maringá, e atendemos Maringá e região.',
+    q: 'Onde a Kitplan fica e quais cidades vocês atendem?',
+    a: 'Nossa fábrica fica em Paiçandu (PR), ao lado de Maringá, e atendemos marcenarias de Maringá e de diversas cidades da região.',
   },
 ]
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="section bg-white">
+    <section id="faq" className="section bg-mist">
       <div className="container-x">
         <SectionTitle title="Perguntas frequentes" />
-        <Fade className="mx-auto mt-12 max-w-[820px] divide-y divide-line rounded-2xl border border-line bg-white px-6 sm:px-9">
+        <Fade className="mx-auto mt-12 max-w-[820px] divide-y divide-line rounded-2xl bg-white px-6 sm:px-9">
           {faqs.map((f, k) => {
             const on = open === k
             return (
